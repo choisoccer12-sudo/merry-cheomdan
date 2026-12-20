@@ -243,6 +243,17 @@ html:not(.js) .openbtn,html:not(.js) .skip{display:none}
 .c-전시 .lbl .cat{background:#2c5f8a}
 .lbl .typ{background:#efe3c8;color:#6a5646}
 .bnote{margin:0 0 12px;background:#fff1c9;border:2px dashed #c9a64a;border-radius:10px;padding:10px 12px;font-weight:700;color:#7a4b00;word-break:keep-all}
+.yum{width:100%;border:0;background:linear-gradient(#ff9a3c,#e8741a);color:#fff;font-weight:700;font-size:17px;border-radius:14px;padding:12px 14px;min-height:50px;box-shadow:0 4px 0 #a9500c;margin-top:8px}
+.yum:active{transform:translateY(2px);box-shadow:0 2px 0 #a9500c}
+.yum.armed{background:linear-gradient(#e8283f,#b31f33);box-shadow:0 4px 0 #7d1322;font-size:15px;animation:pulse .8s ease-in-out infinite alternate}
+@keyframes pulse{from{transform:scale(1)}to{transform:scale(1.02)}}
+.ate{display:flex;flex-direction:column;gap:2px;background:#e9f6ee;border:2px solid #2f7a52;border-radius:12px;padding:10px 12px}
+.ate b{color:#2f7a52;font-size:18px}
+.ate span{font-size:14px;color:#3f5e4b}
+.tag.c-먹거리.eaten{opacity:.85}
+.bands{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px}
+.bands li{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #e3d5b8;border-radius:10px;padding:8px 10px;font-size:15px}
+.bands i{flex:none;width:22px;height:12px;border-radius:99px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
 .golink{display:inline-flex;align-items:center;gap:6px;background:var(--red);color:#fff;border-radius:12px;padding:12px 18px;font-weight:700;text-decoration:none;min-height:44px}
 .free{margin:0;font-size:15px;color:#6a5646}
 .mapbtn{border:1.5px solid #bfae93;background:transparent;color:var(--ink);border-radius:12px;padding:10px 14px;min-height:44px}
@@ -366,7 +377,7 @@ html:not(.js) .openbtn,html:not(.js) .skip{display:none}
       <h4>⏰ 운영 시간</h4>
       <ul><li>부스 운영: 09:00–12:00</li><li>점심시간: 12:30–13:25</li><li>공연(강당): 13:30–16:00, 18개 무대</li><li>밴드 · 랩 · 노래 · 3학년부 공연 네 부문은 공연 화면에서 투표할 수 있어요</li></ul>
       <h4>🎄 부스 관련 안내 사항</h4>
-      <ul><li>부스 체험을 마치면 담당 친구에게 코드를 받아요</li><li>부스 화면의 체험형 부스 칸에 코드를 입력하면 트리 전구가 하나 켜져요</li><li>먹거리·전시 부스는 코드 없이 자유롭게 즐겨요</li><li><b>트리에서 전구를 7개 이상 밝히면, 응모권 작성 가능</b> (응모권 접수대: 4층 복도, 15번 부스)</li><li>전구 15개를 모두 켜면 트리 완성!</li><li>기록은 내 휴대폰에만 저장돼요. 늘 같은 휴대폰, 같은 앱으로 접속해 주세요</li></ul>
+      <ul><li>부스 체험을 마치면 담당 친구에게 코드를 받아요</li><li>부스 화면의 체험형 부스 칸에 코드를 입력하면 트리 전구가 하나 켜져요</li><li>먹거리 부스는 <b>1인 1회</b>! 먹은 뒤 부스 담당자가 '야무지게 먹음' 버튼을 눌러요</li><li>전시 부스는 자유롭게 관람해요</li><li><b>트리에서 전구를 7개 이상 밝히면, 응모권 작성 가능</b> (응모권 접수대: 4층 복도, 15번 부스)</li><li>전구 15개를 모두 켜면 트리 완성!</li><li>기록은 내 휴대폰에만 저장돼요. 늘 같은 휴대폰, 같은 앱으로 접속해 주세요</li></ul>
       <h4>⛄ 유의 사항</h4>
       <ul><li>복도와 계단에서는 뛰지 않기</li><li>먹거리는 지정된 곳에서만, 쓰레기는 분리배출</li><li>수상한 외부인이 있는 경우 즉시 선생님들께 보고하기</li></ul>
       <div class="must">
@@ -446,7 +457,7 @@ const BOOTHS=[
  B(14,"학생회","체험형","테마·액션","가랏, 몬스터볼!","포켓몬스터 벽화를 감상하고, 트레이너가 되어 몬스터볼을 던져 상품을 받는 부스","4층 복도",C(14)),
  B(15,"학생회","체험형","힐링·테마","메리첨단스마스","크리스마스 전시를 즐기고 소원트리에 소원을 적는 부스","4층 복도",C(15)),
  B(16,"학생회","먹거리","먹거리","살찌는 건 죄가 아니잖아","맛있는 와플과 따뜻한 어묵, 핑거푸드를 맛볼 수 있는 부스","1층 가정실"),
- B(17,"학생회","먹거리","먹거리","닭치고 소떡소떡","푸드트럭에서 닭강정과 소떡소떡을 맛볼 수 있는 부스","급식실 출구 앞"),
+ B(17,"학생회","먹거리","먹거리","닭치고 소떡소떡","푸드트럭에서 닭강정과 소떡소떡을 맛볼 수 있는 부스","급식실 출구 앞",{bands:[["#f5c518","노란색 팔찌","닭강정"],["#ff6fae","핑크색 팔찌","소떡소떡"]]}),
  B(18,"학부모회","먹거리","먹거리","떡 본 김에 피자 먹자","학부모회에서 준비한 '피자설기'를 맛볼 수 있는 부스","1층 가정실"),
  B(19,"교사","전시","전시","지도 젠탱글","세계 각국 영토를 젠탱글 무늬로 꾸민 작품 전시","1층 가정실 복도"),
  B(20,"교사","전시","전시","나만의 스파이크 랩","레고 스파이크 프라임으로 직접 설계하고 만든 창작 로봇 전시","2층 휴마루실"),
@@ -562,6 +573,10 @@ tick();setInterval(tick,1000);
 // 체험 기록 (이 휴대폰에만 저장)
 let done=[];try{done=JSON.parse(localStorage.getItem("mcs-done-v4")||"[]")}catch(e){}
 function save(){try{localStorage.setItem("mcs-done-v4",JSON.stringify(done))}catch(e){}}
+// 먹거리 이용 기록 (부스 번호 → 이용 시각), 이 휴대폰에만 저장
+let ate={};try{ate=JSON.parse(localStorage.getItem("mcs-ate-v1")||"{}")||{}}catch(e){}
+function saveAte(){try{localStorage.setItem("mcs-ate-v1",JSON.stringify(ate))}catch(e){}}
+let armed=null,armT;
 
 // 트리 불빛
 const BP=[[150,95],[128,130],[172,130],[112,180],[188,180],[150,190],[85,212],[215,212],[150,240],[110,250],[190,250],[75,278],[225,278],[130,288],[170,288]].slice(0,BULBS);
@@ -590,12 +605,15 @@ function card(b){const ok=b.code&&done.includes(b.n);const meta=[b.by&&"👥 "+e
  if(b.link&&/^https:\/\//.test(b.link))act=`<div class="row"><a class="golink" href="${esc(b.link)}" target="_blank" rel="noopener">🔐 구글 폼으로 참여하기</a></div>`;
  else if(ok)act=`<div class="row"><span class="donebadge">✓ 체험 완료 · 전구 점등</span></div>`;
  else if(b.code)act=`<form class="code" data-n="${b.n}"><input autocomplete="off" inputmode="numeric" maxlength="12" placeholder="체험 코드 8자리" aria-label="${b.n}번 부스 체험 코드"><button>확인</button></form><p class="msg" aria-live="polite"></p>`;
- else if(b.cat!=="체험형")act=`<p class="free">${b.cat==="먹거리"?"🍪 자유롭게 맛보는 부스예요":"🖼️ 자유롭게 관람하는 부스예요"}</p>`;
+ else if(b.cat==="먹거리"){const t=ate[b.n];
+  act=t?`<div class="ate"><b>✓ 야무지게 먹음</b><span>이미 이용한 부스예요 · ${esc(t)}</span></div>`
+   :`<p class="free">🍽️ <b>1인 1회</b> 이용할 수 있어요. 먹은 뒤 <b>부스 담당자</b>가 아래 버튼을 눌러 주세요.</p><button class="yum${armed===b.n?" armed":""}" data-yum="${b.n}">${armed===b.n?"✅ 한 번 더 누르면 확정돼요":"😋 야무지게 먹음"}</button>`}
+ else if(b.cat!=="체험형")act=`<p class="free">🖼️ 자유롭게 관람하는 부스예요</p>`;
  return `<article class="tag c-${esc(b.cat)}${ok?" done":""}" id="b${b.n}"><div class="lbl"><span class="cat">${esc(b.cat)}</span>${b.type&&b.type!==b.cat?`<span class="typ">${esc(b.type)}</span>`:""}</div>
  <span class="no">${b.n}</span><h3>${b.name?esc(b.name):`부스 ${b.n}`}</h3>
  ${meta.length?`<div class="meta">${meta.map(m=>`<span>${m}</span>`).join("")}</div>`:""}
  <p>${b.desc?esc(b.desc):'<span class="empty">부스 소개를 준비하고 있어요.</span>'}</p>
- ${b.note?`<p class="bnote">${esc(b.note)}</p>`:""}
+ ${b.note?`<p class="bnote">${esc(b.note)}</p>`:""}${b.bands?`<ul class="bands">${b.bands.map(([c,l,f])=>`<li><i style="background:${/^#[0-9a-f]{3,6}$/i.test(c)?c:"#ccc"}"></i><b>${esc(l)}</b> → ${esc(f)}</li>`).join("")}</ul>`:""}
  ${act}
  ${LOC[b.n]?`<div class="row" style="margin-top:8px"><button class="mapbtn" data-map="${b.n}">🗺️ 배치도에서 위치 보기</button></div>`:""}</article>`}
 function renderCards(){$("#cards").innerHTML=BOOTHS.filter(b=>cat==="전체"||b.cat===cat).map(card).join("")}
@@ -611,7 +629,17 @@ $("#cards").addEventListener("submit",e=>{e.preventDefault();const f=e.target;co
  const lit=Math.min(done.length,BP.length);toast("✨ 전구 하나가 반짝 켜졌어요! ("+lit+"/"+BP.length+") 홈 화면 트리를 확인해 보세요")});
 function codeHash(n,v){const t="mcs2026|"+n+"|"+v;let h=0x811c9dc5;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return ("0000000"+h.toString(16)).slice(-8)}
 let toastT;function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove("on"),3200)}
-$("#cards").addEventListener("click",e=>{const m=e.target.closest(".mapbtn");if(m){const n=+m.dataset.map;location.hash="map";setTimeout(()=>selectBooth(n),60)}});
+$("#cards").addEventListener("click",e=>{const y=e.target.closest(".yum");
+ if(y){const n=+y.dataset.yum;const b=BOOTHS.find(x=>x.n===n);
+  if(armed===n){clearTimeout(armT);armed=null;const d=new Date();const pad=v=>("0"+v).slice(-2);
+   ate[n]=(d.getMonth()+1)+"/"+d.getDate()+" "+pad(d.getHours())+":"+pad(d.getMinutes());saveAte();
+   document.getElementById("b"+n).outerHTML=card(b);toast("😋 "+(b.name||"먹거리 부스")+" 이용 완료! 맛있게 먹었어요")}
+  else{const prev=armed;armed=n;clearTimeout(armT);armT=setTimeout(()=>{const k=armed;armed=null;const el=k&&document.getElementById("b"+k);if(el)el.outerHTML=card(BOOTHS.find(x=>x.n===k))},5000);
+   if(prev&&prev!==n){const pe=document.getElementById("b"+prev);if(pe)pe.outerHTML=card(BOOTHS.find(x=>x.n===prev))}
+   document.getElementById("b"+n).outerHTML=card(b)}
+  return}
+ if(armed&&!e.target.closest(".yum")){const k=armed;armed=null;clearTimeout(armT);const el=document.getElementById("b"+k);if(el)el.outerHTML=card(BOOTHS.find(x=>x.n===k))}
+ const m=e.target.closest(".mapbtn");if(m){const n=+m.dataset.map;location.hash="map";setTimeout(()=>selectBooth(n),60)}});
 renderChips();renderCards();paint();
 if(!["booth","show","map","info"].includes(location.hash.slice(1)))setTimeout(celebrate,600);
 
